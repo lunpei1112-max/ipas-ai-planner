@@ -1,0 +1,52 @@
+[
+ {
+  "id": "l11",
+  "level": "初級",
+  "name": "科目一",
+  "full": "初級 科目一：人工智慧基礎概論",
+  "key": "ipas-aiap-l11-v1",
+  "dir": "l11",
+  "status": "ready",
+  "cases": true
+ },
+ {
+  "id": "l12",
+  "level": "初級",
+  "name": "科目二",
+  "full": "初級 科目二：生成式 AI 應用與規劃",
+  "key": "ipas-aiap-l12-v1",
+  "dir": "l12",
+  "status": "ready",
+  "cases": true
+ },
+ {
+  "id": "l21",
+  "level": "中級",
+  "name": "科目一",
+  "full": "中級 科目一：人工智慧技術應用與規劃",
+  "key": "ipas-aiap-l21-v1",
+  "dir": "l21",
+  "status": "ready",
+  "cases": true
+ },
+ {
+  "id": "l22",
+  "level": "中級",
+  "name": "科目二",
+  "full": "中級 科目二：大數據處理分析與應用",
+  "key": "ipas-aiap-l22-v1",
+  "dir": "l22",
+  "status": "ready",
+  "cases": true
+ },
+ {
+  "id": "l23",
+  "level": "中級",
+  "name": "科目三",
+  "full": "中級 科目三：機器學習技術與應用",
+  "key": "ipas-aiap-l23-v1",
+  "dir": "l23",
+  "status": "ready",
+  "cases": true
+ }
+]
