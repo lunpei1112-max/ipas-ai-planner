@@ -870,14 +870,23 @@ function vAbout(){
   return h;
 }
 var CHANGELOG=[
+ ['v1.1.1','2026-12-12',['「我的」頁新增「版本紀錄」按鈕，點開即可查看每次更新內容']],
  ['v1.1','2026-12-12',['中級科目三「機器學習技術與應用」上線：講義 13 章、題庫 609 題（含 27 題程式判讀題）、速記卡 70 張、導入專案劇本 3 個','五科講義：官方已考的指引外內容改以橘色「🔥 指引外新趨勢・官方已考」框標示並註明出處','中級三科增加難題（約 35～41%），初級兩科改寫與新增情境難題（約 35%）；模擬考依官方難易度比例抽題','正確答案不再常是最長的選項；重新比對官方試題，重疊度過高者全部重新命題','修正：中級科目三「神經元加權求和」選項過於相似；程式判讀題只在需要計算時才顯示計算機','網站移至 GitHub Pages']],
  ['v1.0','2026-12-11',['初級科目一、二與中級科目一、二上線']]
 ];
+function vLog(){
+  var h='<button class="btn ghost" data-act="logOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">版本紀錄</h2></div>';
+  h+='<p class="muted">每次更新都會記錄在這裡，並同步寫在 GitHub 頁面的 README。</p>';
+  CHANGELOG.forEach(function(v){h+='<div class="card"><b>'+v[0]+'</b>　<span class="muted">'+v[1]+'</span><ul style="margin:8px 0 0;padding-left:20px">'+v[2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';});
+  return h;
+}
 /* ---------- views: me ---------- */
 function vMe(){
   if(ui.about)return vAbout();
+  if(ui.log)return vLog();
   var st=stat(),wrongIds=Object.keys(S.wrong).filter(function(id){return qMap[id];}),h='<h2>我的</h2>';
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
+  h+='<button class="item" data-act="logOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📝</span><span class="grow"><span class="t">版本紀錄</span><br><span class="s">目前 '+CHANGELOG[0][0]+'・'+CHANGELOG[0][1]+'，看看每次改了什麼</span></span><span class="r">›</span></button>';
   h+='<div class="card"><div class="row between"><div class="grow"><b>訪客模式</b><div class="sm muted">'+(GUEST?'目前開啟中：不儲存任何紀錄，關閉頁面即清空。':'開啟後不儲存任何資料，關閉頁面就全部清空。')+'</div></div><button class="btn '+(GUEST?'pri':'')+'" data-act="'+(GUEST?'guestOff':'guestOn')+'">'+(GUEST?'關閉':'開啟')+'</button></div><details style="margin-top:8px"><summary>隱私與資料說明</summary><div class="sm"><p>沒有登入、帳號或密碼，也不蒐集個人資料、不使用 Cookie 或追蹤工具。</p><p>答題紀錄、錯題與進度只存在你自己這支裝置的瀏覽器裡，不會傳到任何地方；換裝置需自行匯出備份碼。要清除，到本頁最下方「清除所有學習紀錄」。</p><p>想一開始就進入訪客模式，可在網址最後加上 #guest。</p></div></details></div>';
   h+='<div class="stats"><div class="stat"><b>'+st.done+'/'+st.n+'</b><span>已答題數</span></div><div class="stat"><b>'+(st.done?pct(st.good,st.done)+'%':'–')+'</b><span>最近答對率</span></div><div class="stat"><b>'+wrongIds.length+'</b><span>錯題本</span></div></div>';
   h+=vRadar();
@@ -971,7 +980,7 @@ function calcPad(act){
   return '<div class="pad">'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+'].map(function(k){var cls=/[÷×−+]/.test(k)?'op':'';return '<button class="'+cls+'" data-act="'+act+'" data-v="'+k+'">'+k+'</button>';}).join('')+'<button class="eq" data-act="'+act+'" data-v="=" style="grid-column:1/-1">＝</button></div>';
 }
 var A={
-  tab:function(v){if(v!=='me')ui.about=false;if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
+  tab:function(v){if(v!=='me'){ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'){S.lastSec=v;save();}render();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
   goNote:function(v){ui.pq=ui.pq;var ok=D.notes.sections.some(function(s){return s.id===v;});if(ok){ui.sec=v;}ui.tab='learn';ui.top=true;render();},
@@ -988,6 +997,8 @@ var A={
   guestOff:function(){GUEST=false;S=loadState();ui.pq=null;ui.sec=null;ui.exView='menu';ui.modal=null;ui.tab='today';ui.top=true;render();},
   aboutOn:function(){ui.about=true;ui.tab='me';ui.top=true;render();},
   aboutOff:function(){ui.about=false;ui.top=true;render();},
+  logOn:function(){ui.log=true;ui.about=false;ui.tab='me';ui.top=true;render();},
+  logOff:function(){ui.log=false;ui.top=true;render();},
   tn:function(v){ui.tn=+v;render();},
   startType:function(v){var f={N:function(q){return q.k==='N';},M:function(q){return !!q.m;},G:function(q){return !!q.g;},C:function(q){return q.k==='C';}}[v],nm={N:'計算題練習',M:'複選題練習',G:'題組題練習',C:'排除題練習'}[v];var n=ui.tn==null?10:ui.tn;
     if(v==='G'){var left=rdLeft(diffPool(D.qs.filter(f)));if(!left.length){startRound(D.qs.filter(f),nm,n);return;}
