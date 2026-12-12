@@ -865,9 +865,14 @@ function vAbout(){
     '<li>🧮 <b>計算機與快速試算</b>：精確率、召回率、F1、Z 分數、Min-Max、IQR。</li>'+
     '<li>🔄 <b>多科切換</b>：初級科目一、二與中級科目一、二、三，各科進度分開記錄。</li></ul></div></details>';
   h+='<details><summary>內容來源與命題原則</summary><div><p>'+esc(m.basis)+'。</p><p>題目為原創，只參考官方公告試題的題型結構、語氣與各章節出題比例，<b>不複製或改寫官方及他人題目</b>；並以程式比對與官方公告試題的文字重疊程度，過高者重新命題。尚未確認的資訊標示「待核對」，不拿來出題。</p><p>製作過程由作者主導需求與審閱，Claude（Anthropic 的 AI 助理）協助撰寫程式、整理講義與草擬題目。</p></div></details>';
-  h+='<details><summary>隱私與免責聲明</summary><div><ul><li>沒有登入、帳號或密碼，不蒐集個人資料，不使用 Cookie 或追蹤工具。</li><li>答題紀錄與進度只存在你自己的瀏覽器裡；開啟「訪客模式」則不儲存任何資料。</li><li>頁面由 Claude（Anthropic）平台託管；本 App 本身不會另外蒐集你的使用資料。</li><li>本 App 不是 iPAS 或任何主管機關的官方產品，講義與題目不是官方教材或歷屆試題；法規、規則與日期以最新官方公告為準；不保證任何考試結果。</li></ul></div></details>';
+  h+='<details class="card"><summary><b>版本紀錄</b>（目前 '+CHANGELOG[0][0]+'）</summary>'+CHANGELOG.map(function(v){return '<p style="margin:10px 0 4px"><b>'+v[0]+'</b>　'+v[1]+'</p><ul style="margin:0;padding-left:20px">'+v[2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';}).join('')+'<p class="muted sm">每次更新都會記錄在這裡，同步寫在 GitHub 頁面的 README。</p></details>';
+ h+='<details><summary>隱私與免責聲明</summary><div><ul><li>沒有登入、帳號或密碼，不蒐集個人資料，不使用 Cookie 或追蹤工具。</li><li>答題紀錄與進度只存在你自己的瀏覽器裡；開啟「訪客模式」則不儲存任何資料。</li><li>頁面託管於 GitHub Pages（GitHub 可能依其隱私政策記錄一般連線資訊），另有 Claude（Anthropic）平台的版本；本 App 本身不會另外蒐集你的使用資料。</li><li>本 App 不是 iPAS 或任何主管機關的官方產品，講義與題目不是官方教材或歷屆試題；法規、規則與日期以最新官方公告為準；不保證任何考試結果。</li></ul></div></details>';
   return h;
 }
+var CHANGELOG=[
+ ['v1.1','2026-12-12',['中級科目三「機器學習技術與應用」上線：講義 13 章、題庫 609 題（含 27 題程式判讀題）、速記卡 70 張、導入專案劇本 3 個','五科講義：官方已考的指引外內容改以橘色「🔥 指引外新趨勢・官方已考」框標示並註明出處','中級三科增加難題（約 35～41%），初級兩科改寫與新增情境難題（約 35%）；模擬考依官方難易度比例抽題','正確答案不再常是最長的選項；重新比對官方試題，重疊度過高者全部重新命題','修正：中級科目三「神經元加權求和」選項過於相似；程式判讀題只在需要計算時才顯示計算機','網站移至 GitHub Pages']],
+ ['v1.0','2026-12-11',['初級科目一、二與中級科目一、二上線']]
+];
 /* ---------- views: me ---------- */
 function vMe(){
   if(ui.about)return vAbout();
