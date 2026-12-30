@@ -521,7 +521,7 @@
     },
     {
      "t": "p",
-     "x": "112 年 12 月成立，先以大型語言模型為評測對象，評測項目 **10 項**：安全性（Safety）、可解釋性（Explainable）、彈性（Resilient）、公平性（Fair）、準確性（Accuracy）、透明性（Transparency）、當責性（Accountable）、可靠性（Reliability）、隱私（Privacy）、資安（Secure）。評測屬**自願送測**，未評測的產品仍可販售。"
+     "x": "112 年 12 月成立，先以大型語言模型為評測對象，評測項目 **10 項**：安全性（Safety）、可解釋性（Explainable）、韌性（Resilient，部分文件寫彈性）、公平性（Fair）、準確性（Accuracy）、透明性（Transparency）、當責性（Accountable）、可靠性（Reliability）、隱私（Privacy）、資安（Secure）。數發部《AI 產品與系統評測參考指引（草案）》寫明指引**屬自願性質**，由開發者向測試實驗室申請評測（v1.11 更正）。"
     },
     {
      "t": "mem",
