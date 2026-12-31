@@ -379,9 +379,14 @@ mark.key{background:color-mix(in srgb,var(--neo3) 28%,transparent);color:#F4FFE0
   @keyframes neoshift{to{background-position:100% 0}}
 }
 .chip.newc{background:#8a5a12;color:#fff;border-color:#c98a2b}.newl{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--muted)}h3 .newc{font-size:11px;vertical-align:middle}.updc{background:#8a5a12;color:#fff}.upd summary{font-weight:600}.upd a{color:inherit;text-decoration:underline;word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
+/* v1.18 大字模式 */
+.fontbtn{background:transparent;color:var(--hd-ink);-webkit-text-fill-color:currentColor;border:1px solid color-mix(in srgb,var(--hd-ink) 45%,transparent);border-radius:99px;padding:4px 10px;font-family:inherit;font-size:13px;min-height:34px;white-space:nowrap;cursor:pointer}
+.fontbtn[aria-pressed="true"]{background:var(--hd-ink);color:#10143a;font-weight:700}
+.topbtns{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+html.big main{zoom:1.25}html.big .mask>*{zoom:1.2}html.big .tabs button{font-size:13px}html.big [data-act=calcOpen]{white-space:nowrap}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.17</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.18</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -955,6 +960,7 @@ function vUpdates(){
   return h;
 }
 var CHANGELOG=[
+ ['v1.18','2026-12-31',["標題右側新增「大字」按鈕：內容放大，再按一次還原，下次開啟會記住"]],
  ['v1.17','2026-12-31',["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "您的練習紀錄不受影響"]],
  ['v1.16','2026-12-31',["標題旁新增「ⓘ 關於」，一點就能看設計初衷與使用方法", "您的練習紀錄不受影響"]],
  ['v1.15','2026-12-31',["修正時間重取樣寫法：resample('H') 改為 resample('h')（講義 L22203、題目 22203-005，答案不變）", "熱力圖語法補上 numeric_only=True（講義 L22303）", "補充：Spark AQE 自動處理傾斜 Join（講義 L22203）", "「更新對照」列出原寫法、現在寫法與官方文件", "您的練習紀錄不受影響"]],
@@ -1105,6 +1111,10 @@ function calcKey(k){
 function calcPad(act){
   return '<div class="pad">'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+'].map(function(k){var cls=/[÷×−+]/.test(k)?'op':'';return '<button class="'+cls+'" data-act="'+act+'" data-v="'+k+'">'+k+'</button>';}).join('')+'<button class="eq" data-act="'+act+'" data-v="=" style="grid-column:1/-1">＝</button></div>';
 }
+var BIGKEY='ipas-aiap-big', BIG=false;
+try{BIG=localStorage.getItem(BIGKEY)==='1';}catch(e){}
+function applyBig(){document.documentElement.classList.toggle('big',BIG);var b=document.getElementById('fontbtn');if(b){b.setAttribute('aria-pressed',String(BIG));b.textContent=BIG?'大字 ✓':'大字';}}
+applyBig();
 function shareApp(){
   var d={title:'iPAS AI應用規劃師的異想世界',text:'初級、中級講義、題庫與模擬考。免費使用，個人製作，非官方。',url:'https://lunpei1112-max.github.io/ipas-ai-planner/'};
   function done(){var b=document.getElementById('sharebtn');if(!b)return;b.textContent='✓ 已複製';setTimeout(function(){b.textContent='↗ 分享';},2000);}
@@ -1113,6 +1123,7 @@ function shareApp(){
 }
 var A={
   share:shareApp,
+  bigFont:function(){BIG=!BIG;if(!GUEST)try{localStorage.setItem(BIGKEY,BIG?'1':'0');}catch(e){}applyBig();},
   tab:function(v){if(v!=='me'){ui.upd=false;ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'){S.lastSec=v;save();}render();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
@@ -1259,7 +1270,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v1.17",CHECKED="2026-12-31",NOTES=["標題旁新增「ⓘ 關於」", "標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "您的練習紀錄不受影響"],KEY="ipas-aiap-seen";
+var CUR="v1.18",CHECKED="2026-12-31",NOTES=["標題右側新增「大字」按鈕：內容放大，再按一次還原，下次開啟會記住", "更新不會清掉你的學習紀錄"],KEY="ipas-aiap-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
