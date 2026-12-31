@@ -1667,7 +1667,7 @@
       ],
       [
        "時間重取樣",
-       "ts.resample('H').sum()、resample('30min')"
+       "ts.resample('h').sum()、resample('30min')"
       ],
       [
        "移動平均",
@@ -1678,6 +1678,13 @@
        "pd.read_csv(path, chunksize=10000)"
       ]
      ]
+    },
+    {
+     "t": "srcnote",
+     "x": "v1.15 修正：原寫 ts.resample('H')，改為 ts.resample('h')。pandas 3.0 起，大寫 'H' 代表小時的寫法已停用，執行會出現錯誤。",
+     "q": "Enforced deprecation of strings H, BH, and CBH denoting frequencies",
+     "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+     "name": "pandas 官方文件 3.0.0 版本說明（原文為英文）"
     },
     {
      "t": "warn",
@@ -1724,6 +1731,14 @@
        "快取（cache／persist）"
       ]
      ]
+    },
+    {
+     "t": "srcnote",
+     "h": "補充：Spark 會自動處理傾斜 Join",
+     "x": "Spark SQL 的 **AQE（自適應查詢執行）** 能在執行中把傾斜的大分區切小。適用於 Sort-Merge Join，需同時開啟 spark.sql.adaptive.enabled 與 spark.sql.adaptive.skewJoin.enabled（官方文件列出後者預設為 true）。分組彙總的傾斜不在此列，仍要靠加尾碼（Salting）等做法。",
+     "q": "dynamically handles skew in sort-merge join",
+     "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+     "name": "Apache Spark 官方文件 Performance Tuning（原文為英文）"
     },
     {
      "t": "ex",
@@ -2374,7 +2389,7 @@
      "rows": [
       [
        "相關熱力圖",
-       "sns.heatmap(df.corr(), annot=True)"
+       "sns.heatmap(df.corr(numeric_only=True), annot=True)"
       ],
       [
        "各平台全球銷量加總",
@@ -2389,6 +2404,13 @@
        "pd.melt(df, value_vars=[...]) 後以 barplot(estimator=sum)"
       ]
      ]
+    },
+    {
+     "t": "srcnote",
+     "x": "v1.15 修正：原寫 df.corr()，改為 df.corr(numeric_only=True)。表格裡有文字欄位時，原寫法會出現錯誤；全部都是數值欄位時，兩種寫法結果相同。",
+     "q": "The default value of numeric_only is now False.",
+     "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html",
+     "name": "pandas 官方文件 DataFrame.corr（原文為英文）"
     },
     {
      "t": "trend",
