@@ -1442,6 +1442,122 @@
     {
      "t": "mem",
      "x": "CrossEntropyLoss 不加 Softmax；卷積參數少、全連接參數多；√dₖ 先除再 Softmax；zero_grad→backward→step。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：激活函數、輸出層與損失"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：激活函數像閥門。ReLU 是止回閥：負的一律擋掉，正的原樣通過。Sigmoid 把任何數壓到 0～1，像開度百分比。Softmax 是把一塊餅分給各類別，加起來一定是 1。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #40；115-2 #40",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "table",
+     "head": [
+      "任務",
+      "輸出層",
+      "Keras 損失",
+      "PyTorch 損失"
+     ],
+     "rows": [
+      [
+       "二元分類",
+       "1 個神經元 sigmoid",
+       "binary_crossentropy",
+       "BCEWithLogitsLoss（模型不加 sigmoid）"
+      ],
+      [
+       "多類擇一（one-hot 標籤）",
+       "K 個 softmax",
+       "categorical_crossentropy",
+       "CrossEntropyLoss（模型不加 softmax）"
+      ],
+      [
+       "多類擇一（整數標籤）",
+       "K 個 softmax",
+       "sparse_categorical_crossentropy",
+       "CrossEntropyLoss"
+      ],
+      [
+       "迴歸",
+       "1 個，不加激活",
+       "mse",
+       "MSELoss"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "cap": "四個常考函數的輸出範圍",
+     "x": "import numpy as np\nx = np.array([-2.0, 0.0, 2.0])\nprint(np.maximum(0, x).tolist())\nprint(np.where(x > 0, x, 0.01 * x).tolist())\nprint(np.round(1 / (1 + np.exp(-x)), 3).tolist())\nprint(np.round(np.tanh(x), 3).tolist())",
+     "out": "[0.0, 0.0, 2.0]\n[-0.02, 0.0, 2.0]\n[0.119, 0.5, 0.881]\n[-0.964, 0.0, 0.964]"
+    },
+    {
+     "t": "mem",
+     "x": "ReLU 輸出 ≥0；Sigmoid 0～1；Tanh -1～1。解決「死神經元」的是 Leaky ReLU，不是 ReLU。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：PyTorch 模型形狀與訓練迴圈"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：訓練一輪像調 PID：先把上次的偏差紀錄歸零（zero_grad），量這次輸出（forward），算偏差（loss），推算每個旋鈕該轉多少（backward），再動手轉（step）。忘了歸零，偏差會一直疊加。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #42–43；115-2 #41–43",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "輸出形狀 = (批次筆數, 最後一層輸出數)",
+     "x": "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(5, 7), nn.ReLU(), nn.Linear(7, 2))\nprint(model(torch.randn(10, 5)).shape)",
+     "out": "torch.Size([10, 2])"
+    },
+    {
+     "t": "code",
+     "cap": "不歸零，梯度會累加",
+     "x": "import torch\nw = torch.tensor(1.0, requires_grad=True)\n(3 * w).backward()\nprint(w.grad.item())\n(3 * w).backward()\nprint(w.grad.item())",
+     "out": "3.0\n6.0"
+    },
+    {
+     "t": "code",
+     "cap": "凍結舊層（特徵萃取）：只有新換的輸出層要訓練",
+     "x": "import torch.nn as nn\nnet = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 3))\nfor p in net.parameters():\n    p.requires_grad = False\nnet[2] = nn.Linear(8, 2)\nprint(sum(p.numel() for p in net.parameters() if p.requires_grad))\nprint(sum(p.numel() for p in net.parameters()))",
+     "out": "18\n58"
+    },
+    {
+     "t": "mem",
+     "x": "順序：zero_grad → forward → loss → backward → step。更新的是 optimizer.step()，算梯度的是 loss.backward()。微調用小學習率，是怕一步太大把學好的特徵弄壞。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：Keras 卷積網路各層的形狀"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：padding=\"same\" 像加墊片，讓尺寸不縮小；MaxPooling(2,2) 是每 2×2 只留最大值，長寬各減半；Flatten 把一疊立體的特徵圖攤成一長條。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #47",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "看每一層輸出尺寸與參數量",
+     "x": "import os\nos.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'\nfrom tensorflow.keras import layers, models\nm = models.Sequential([\n    layers.Input(shape=(32, 32, 3)),\n    layers.Conv2D(8, (3, 3), padding='same', activation='relu'),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(10, activation='softmax')])\nfor l in m.layers:\n    print(l.__class__.__name__, l.output.shape[1:], l.count_params())",
+     "out": "Conv2D (32, 32, 8) 224\nMaxPooling2D (16, 16, 8) 0\nFlatten (2048,) 0\nDense (10,) 20490"
+    },
+    {
+     "t": "mem",
+     "x": "卷積參數＝(3×3×輸入通道＋1)×濾鏡數＝(27＋1)×8＝224。Dropout 是訓練時隨機把部分輸出設為 **0**（不是 1）。"
     }
    ],
    "short": "深度學習"
@@ -1626,6 +1742,35 @@
     {
      "t": "mem",
      "x": "目標編碼要折內；SMOTE 先切分；翻轉看語意；樹模型不用縮放。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：影像前處理與資料增強"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：除以 255 只是「換單位」，把 0～255 換成 0～1，不是標準化（標準化是減平均、除以標準差）。資料增強像多拍幾個角度，但不能改到意思：b 左右翻轉就變成 d。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #41、#46",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "縮放到 0～1 與 one-hot 編碼",
+     "x": "import numpy as np\nx = np.array([0, 51, 255]) / 255.0\nprint(x.tolist())\ny = np.array([2, 0])\nprint(np.eye(3, dtype=int)[y].tolist())",
+     "out": "[0.0, 0.2, 1.0]\n[[0, 0, 1], [1, 0, 0]]"
+    },
+    {
+     "t": "code",
+     "cap": "水平翻轉會改掉有方向性的圖案",
+     "x": "import numpy as np\nb = np.array([[1,0,0],[1,1,1],[1,0,1],[1,1,1]])\nfor row in np.fliplr(b):\n    print(''.join('#' if v else '.' for v in row))",
+     "out": "..#\n###\n#.#\n###"
+    },
+    {
+     "t": "mem",
+     "x": "Keras 的 to_categorical(y, 類別數) 就是做 one-hot。文字、交通號誌、左右有別的影像，不要用 RandomHorizontalFlip。"
     }
    ],
    "short": "特徵工程"
@@ -1938,6 +2083,64 @@
     {
      "t": "mem",
      "x": "召回率分母是 TP＋FN；不平衡看 F1／PR-AUC；門檻用驗證集選；best_score_ 偏樂觀要巢狀 CV。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：交叉驗證、資料洩漏與保留測試集"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：考前看過考題，分數再高都不算數。任何會「從資料學東西」的步驟（標準化、PCA、LDA、挑特徵），只要在切分前用全部資料 fit，就是偷看。解法是包進 Pipeline，讓每一折只用訓練那部分 fit。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #44–45、#48；115-2 #46–48",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "正確寫法：前處理放進 Pipeline",
+     "x": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.svm import SVC\nX, y = load_wine(return_X_y=True)\npipe = make_pipeline(StandardScaler(), PCA(n_components=5), SVC())\nscores = cross_val_score(pipe, X, y, cv=5)\nprint(len(scores), X.shape)",
+     "out": "5 (178, 13)"
+    },
+    {
+     "t": "code",
+     "cap": "StratifiedKFold 讓每一折的類別比例接近原始資料",
+     "x": "import numpy as np\nfrom sklearn.model_selection import StratifiedKFold\ny = np.array([0]*40 + [1]*10)\nX = np.zeros((50, 1))\nfor tr, te in StratifiedKFold(5, shuffle=True, random_state=1).split(X, y):\n    print(np.bincount(y[te]).tolist(), end=' ')",
+     "out": "[8, 2] [8, 2] [8, 2] [8, 2] [8, 2]"
+    },
+    {
+     "t": "p",
+     "x": "分類模型在 cross_val_score 寫 cv=5，預設就用分層切法。RepeatedStratifiedKFold 是分層切法重複數次。"
+    },
+    {
+     "t": "table",
+     "head": [
+      "步驟",
+      "做什麼"
+     ],
+     "rows": [
+      [
+       "1",
+       "先切出保留測試集（stratify=y）"
+      ],
+      [
+       "2",
+       "只在訓練集上做 GridSearchCV 挑參數"
+      ],
+      [
+       "3",
+       "用最佳參數在訓練集重新 fit"
+      ],
+      [
+       "4",
+       "保留測試集只考一次，寫進報告；**不可以再回頭調參數**"
+      ]
+     ]
+    },
+    {
+     "t": "mem",
+     "x": "GridSearchCV 的 best_score_ 是「挑過之後的最高分」，偏樂觀；要較公正的估計用巢狀交叉驗證。訓練曲線繼續上升、驗證曲線掉下來＝過擬合。"
     }
    ],
    "short": "訓練評估"
@@ -2133,6 +2336,62 @@
     {
      "t": "mem",
      "x": "網格次數用乘法；降學習率要加輪數；資料少領域差異大→解凍後段小學習率；QLoRA＝4-bit 凍結底座＋轉接器。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：梯度累積與梯度裁剪"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：一次只搬得動 16 箱，分 4 趟搬完 64 箱再記一次帳。每趟算的是 16 箱的平均，4 趟直接相加會變成 4 倍大，所以每趟先除以 4。裁剪像洩壓閥：壓力（梯度）太大就洩到上限，要裝在「算完壓力之後、動作之前」。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #50；115-2 #44–45",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "除以 4 再累積，等於一次算 64 筆",
+     "x": "import torch, torch.nn as nn\ntorch.manual_seed(0)\nX, y = torch.randn(64, 3), torch.randn(64, 1)\nm = nn.Linear(3, 1)\nf = nn.MSELoss()\nf(m(X), y).backward()\nbig = m.weight.grad.clone()\nm.zero_grad()\nfor i in range(4):\n    (f(m(X[i*16:(i+1)*16]), y[i*16:(i+1)*16]) / 4).backward()\nprint(torch.allclose(big, m.weight.grad, atol=1e-6))",
+     "out": "True"
+    },
+    {
+     "t": "code",
+     "cap": "clip_grad_norm_ 放在 backward 之後、step 之前",
+     "x": "import torch\nw = torch.nn.Parameter(torch.tensor([3.0, 4.0]))\n(w * w).sum().backward()\nprint(w.grad.tolist())\ntorch.nn.utils.clip_grad_norm_([w], max_norm=1.0)\nprint([round(v, 2) for v in w.grad.tolist()])",
+     "out": "[6.0, 8.0]\n[0.6, 0.8]"
+    },
+    {
+     "t": "p",
+     "x": "用梯度累積時，optimizer.step() 與 zero_grad() 都放在「湊滿 4 批」的 if 裡；學習率排程的總步數要算**實際更新次數**：len(train_loader) // 4 × num_epochs。"
+    },
+    {
+     "t": "mem",
+     "x": "裁剪限制的是梯度大小，不是損失，也不是權重。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：Lasso 與 Ridge 的係數"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：Lasso（L1）像收納時「用不到的直接丟掉」，係數會剛好等於 0；Ridge（L2）像「每樣都留、但都縮小」，係數變小但通常不是 0。"
+    },
+    {
+     "t": "trend",
+     "src": "115-2 #49–50",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "同一份資料，看誰有 0",
+     "x": "import numpy as np\nfrom sklearn.datasets import make_regression\nfrom sklearn.linear_model import Lasso, Ridge\nX, y = make_regression(n_samples=100, n_features=6, n_informative=2, noise=5, random_state=0)\na = Lasso(alpha=1.0).fit(X, y).coef_\nb = Ridge(alpha=1.0).fit(X, y).coef_\nprint(int(np.sum(a == 0)), int(np.sum(b == 0)))\nprint(np.where(a != 0)[0].tolist())",
+     "out": "4 0\n[2, 4]"
+    },
+    {
+     "t": "mem",
+     "x": "要取出「有參與預測的特徵」用 np.where(coef != 0)[0]；用 coef > 0 會漏掉負係數。正則化受尺度影響，先標準化。"
     }
    ],
    "short": "調整優化"

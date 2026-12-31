@@ -924,6 +924,55 @@
     {
      "t": "mem",
      "x": "比平均 t、比比例 Z、三組以上 ANOVA、類別關聯卡方；要證明的放 H₁；不拒絕不等於接受。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：兩組比例檢定與多重比較"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：煙霧偵測器偶爾會誤報。裝一個，誤報機會小；同時裝三個，「至少有一個亂叫」的機會就變大。同一批資料做三次檢定也是一樣，所以要把每一次的門檻收嚴。忘了語法時先想這件事：**比幾次，就要對誤判負幾次責任**。"
+    },
+    {
+     "t": "trend",
+     "src": "115-2 #42–44",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "table",
+     "head": [
+      "你要做的事",
+      "寫法",
+      "看哪裡"
+     ],
+     "rows": [
+      [
+       "兩組「轉換／沒轉換」比例",
+       "proportions_ztest(成功數, 總數)",
+       "回傳 (z, p)"
+      ],
+      [
+       "多次比較校正",
+       "multipletests(p值, alpha=0.05, method='bonferroni')",
+       "[0] 是每一組是否顯著"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "cap": "兩條產線的不良數比較（成功數與總數要同一個順序）",
+     "x": "import numpy as np\nfrom statsmodels.stats.proportion import proportions_ztest\ncount = np.array([60, 40])\nnobs = np.array([1000, 1000])\nz, p = proportions_ztest(count, nobs)\nprint(round(z, 2), round(p, 4))",
+     "out": "2.05 0.0402"
+    },
+    {
+     "t": "code",
+     "cap": "三次比較的 p 值做 Bonferroni 校正",
+     "x": "from statsmodels.stats.multitest import multipletests\np_values = [0.030, 0.012, 0.700]\nreject, p_adj, _, _ = multipletests(p_values, alpha=0.05, method='bonferroni')\nprint(reject.tolist())\nprint([round(float(v), 3) for v in p_adj])",
+     "out": "[False, True, False]\n[0.09, 0.036, 1.0]"
+    },
+    {
+     "t": "mem",
+     "x": "Bonferroni：alpha 照填 0.05，函式會自己處理次數；不要再手動除一次 3（會變成收兩次）。p 值是「假如沒有差異，看到這麼極端結果的機率」，不是「結論錯的機率」。"
     }
    ],
    "short": "假設檢定"
@@ -1161,6 +1210,48 @@
     {
      "t": "mem",
      "x": "先定目的再定頻率；唯一鍵防重複；事件時間和接收時間分開存。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：看統計量、選補值方式"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：班上 9 個人月薪差不多，加進 1 位大老闆，平均薪水立刻跳高，但排在中間那個人的薪水幾乎沒變。所以看到 mean 遠大於 50%（中位數），就知道資料右偏，補缺值用中位數較不會被拉走。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #41",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "describe() 直接看出偏態",
+     "x": "import pandas as pd\ns = pd.Series([100, 110, 120, 130, 4500])\nd = s.describe()\nprint(float(d['mean']), float(d['50%']), float(d['max']))",
+     "out": "992.0 120.0 4500.0"
+    },
+    {
+     "t": "code",
+     "cap": "用中位數補缺值：把結果指定回欄位",
+     "x": "import pandas as pd\ndf = pd.DataFrame({'earn': [100.0, None, 120.0, 4500.0]})\ndf['earn'] = df['earn'].fillna(df['earn'].median())\nprint(df['earn'].tolist())",
+     "out": "[100.0, 120.0, 120.0, 4500.0]"
+    },
+    {
+     "t": "srcnote",
+     "x": "115 年第一次第二科第 41 題的選項寫法是 df['daily_earnings'].fillna(..., inplace=True)。官方公告答案（以中位數補值）維持不變。補充：pandas 3.0 起，從 DataFrame 取出單一欄位後用 inplace 方法，不會改到原本的表格；實作時請改成把結果指定回欄位。",
+     "q": "an inplace method will also not work anymore",
+     "url": "https://pandas.pydata.org/docs/user_guide/migration.html",
+     "name": "pandas 官方文件 Migration Guides（原文為英文）"
+    },
+    {
+     "t": "code",
+     "cap": "pandas 3.0 起，下面這種寫法改不到 df（會出現警告）",
+     "x": "import pandas as pd\nimport warnings\nwarnings.simplefilter('ignore')\ndf = pd.DataFrame({'earn': [100.0, None, 120.0]})\ndf['earn'].fillna(df['earn'].median(), inplace=True)\nprint(pd.__version__.split('.')[0], int(df['earn'].isna().sum()))",
+     "out": "3 1"
+    },
+    {
+     "t": "mem",
+     "x": "右偏→中位數；類別欄位→眾數或「未知」。補完記得指定回去。"
     }
    ],
    "short": "收集清理"
@@ -1690,6 +1781,104 @@
     {
      "t": "mem",
      "x": "看到「少數工作拖很久」先想傾斜。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：分組、篩選、合併、去重"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：把一疊領料單「依部門分堆」就是 groupby，每一堆加總就是 sum。合併（merge）像拿員工名冊對打卡紀錄：how 決定「以誰的名單為準」。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #39、#45–47；115-2 #40、#41",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "table",
+     "head": [
+      "how",
+      "留下誰",
+      "對不到時"
+     ],
+     "rows": [
+      [
+       "inner",
+       "兩邊都有",
+       "整列不見"
+      ],
+      [
+       "left",
+       "左表全部",
+       "右表欄位是 NaN"
+      ],
+      [
+       "right",
+       "右表全部",
+       "左表欄位是 NaN"
+      ],
+      [
+       "outer",
+       "任一邊有",
+       "缺的一邊是 NaN"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "cap": "先分組加總，再取最大的前幾名（不是先排序取單筆）",
+     "x": "import pandas as pd\ndf = pd.DataFrame({'who': ['A','B','A','C','B'], 'qty': [5, 9, 7, 8, 1]})\nprint(df.groupby('who')['qty'].sum().nlargest(2).to_dict())\nprint(df[df['who'] == 'A']['qty'].mean())",
+     "out": "{'A': 12, 'B': 10}\n6.0"
+    },
+    {
+     "t": "code",
+     "cap": "一次做多種彙總，左合併後補 0，再相除",
+     "x": "import pandas as pd\ninfo = pd.DataFrame({'id': ['U1', 'U2', 'U3']})\nlogs = pd.DataFrame({'id': ['U1','U1','U1','U9'],\n                     'day': ['10/01','10/01','10/02','10/02'],\n                     'mins': [10, 20, 30, 99]})\nst = logs.groupby('id').agg(total=('mins','sum'), days=('day','nunique')).reset_index()\nout = pd.merge(info, st, on='id', how='left')\nout[['total','days']] = out[['total','days']].fillna(0)\nout['avg'] = out['total'] / out['days']\nprint(out['avg'].tolist())\nprint(len(out))",
+     "out": "[30.0, nan, nan]\n3"
+    },
+    {
+     "t": "p",
+     "x": "上例三個陷阱：同一天多筆只算 1 天（nunique）；U9 不在名單上，left 合併後不會出現；沒紀錄的人補 0 之後 0÷0 得到 **NaN**，不是 0。"
+    },
+    {
+     "t": "code",
+     "cap": "去重：subset 指定看哪一欄，keep 指定留哪一筆",
+     "x": "import pandas as pd\ndf = pd.DataFrame({'order': [7, 7, 8], 'amt': [1, 2, 3]})\nprint(df.drop_duplicates(subset=['order'], keep='first')['amt'].tolist())\nprint(df.drop_duplicates(subset=['order'], keep='last')['amt'].tolist())",
+     "out": "[1, 3]\n[2, 3]"
+    },
+    {
+     "t": "code",
+     "cap": "函式預設值用串列，會被多次呼叫共用",
+     "x": "def add(row, tags=[]):\n    tags.append('ok')\n    row['tags'] = tags\n    return row\na = add({'id': 1})\nb = add({'id': 2})\nprint(b['tags'])\nprint(a['tags'] is b['tags'])",
+     "out": "['ok', 'ok']\nTrue"
+    },
+    {
+     "t": "mem",
+     "x": "先問三件事：幾列？哪些人被丟掉？有沒有除以 0 或 NaN？"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：時間序列重取樣與移動平均"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：resample 是「每小時抄一次表、把這一小時的量裝進同一格」；rolling 是「拿著固定寬度的框往下滑，每次看框裡幾筆」。框裡筆數還不夠時，沒有答案，所以是 NaN。"
+    },
+    {
+     "t": "trend",
+     "src": "115-2 #45–47",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "resample 依時間分格；rolling 依筆數滑動",
+     "x": "import pandas as pd\nt = pd.to_datetime(['2026-01-01 08:05','2026-01-01 08:45','2026-01-01 09:10'])\ns = pd.Series([4.0, 6.0, 8.0], index=t)\nprint(s.resample('1h').sum().tolist())\nprint(s.resample('30min').sum().tolist())\nprint(s.rolling(window=2).mean().tolist())",
+     "out": "[10.0, 8.0]\n[4.0, 6.0, 8.0]\n[nan, 5.0, 7.0]"
+    },
+    {
+     "t": "mem",
+     "x": "30 分鐘寫 '30min'，不是數字 30。resample 看時間，rolling(window=2) 看筆數。"
     }
    ],
    "short": "處理工具"
@@ -2071,6 +2260,35 @@
     {
      "t": "mem",
      "x": "K-means 先縮放、DBSCAN 的 −1 是雜訊、LDA 監督式最多 K−1 維、Lift 等於 1 是獨立。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：相似度、KNN 與 DBSCAN"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：KNN 是「問最近的幾位鄰居，多數怎麼說就怎麼判」，需要有答案的資料。DBSCAN 是「看哪裡人擠在一起」：半徑 eps 內湊滿 min_samples 個就成一團，落單的標 -1（雜訊）。雜訊太多代表標準太嚴：把 eps 放大，或把 min_samples 降低。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #40；115-2 #39、#48–50",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "code",
+     "cap": "餘弦相似度：內積除以兩個長度",
+     "x": "import numpy as np\na = np.array([1, 1, 0])\nb = np.array([1, 0, 0])\ncos = a.dot(b) / (np.linalg.norm(a) * np.linalg.norm(b))\nprint(round(float(cos), 3))",
+     "out": "0.707"
+    },
+    {
+     "t": "code",
+     "cap": "DBSCAN 找雜訊位置與群數",
+     "x": "import numpy as np\nfrom sklearn.cluster import DBSCAN\nX = np.array([[1.0],[1.1],[1.2],[5.0],[5.1],[5.2],[9.0]])\nlab = DBSCAN(eps=0.3, min_samples=3).fit_predict(X)\nprint(lab.tolist())\nprint(np.where(lab == -1)[0].tolist())\nprint(len(set(lab.tolist())) - (1 if -1 in lab else 0))",
+     "out": "[0, 0, 0, 1, 1, 1, -1]\n[6]\n2"
+    },
+    {
+     "t": "mem",
+     "x": "np.where(條件)[0] 拿到的是「位置」，不是數值。-1 不是一群，數群數時要扣掉。KNN 要標籤；K-means、DBSCAN 不用。"
     }
    ],
    "short": "分析方法"
@@ -2733,6 +2951,64 @@
     {
      "t": "mem",
      "x": "要機率用邏輯迴歸；要零漏判就降門檻；不平衡看召回、F1、PR-AUC。"
+    },
+    {
+     "t": "h",
+     "x": "程式判讀：建模流程與評估指標"
+    },
+    {
+     "t": "p",
+     "x": "**生活例子**：StandardScaler 像校正磅秤：fit 是「量出基準」，transform 是「照基準換算」。基準只能用訓練資料量，考卷（測試資料）不能拿來校正。"
+    },
+    {
+     "t": "trend",
+     "src": "115-1 #43–44、#48–50",
+     "x": "**公告試題考過**：本主題出現在右上題號的程式題中。官方學習指引沒有程式範例，以下範例為本 App 自行撰寫，執行結果是實際跑出來的。"
+    },
+    {
+     "t": "table",
+     "head": [
+      "寫法",
+      "做什麼",
+      "用在哪"
+     ],
+     "rows": [
+      [
+       "fit(X)",
+       "只量平均與標準差，回傳的是轉換器本身",
+       "訓練資料"
+      ],
+      [
+       "transform(X)",
+       "照已量好的基準換算",
+       "測試、新資料"
+      ],
+      [
+       "fit_transform(X)",
+       "量完立刻換算",
+       "訓練資料"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "cap": "train_test_split 回傳順序固定：X 訓練、X 測試、y 訓練、y 測試",
+     "x": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = np.arange(20).reshape(10, 2)\ny = np.array([0, 1] * 5)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, train_size=0.8, random_state=0)\nsc = StandardScaler()\nA = sc.fit_transform(X_tr)\nB = sc.transform(X_te)\nprint(A.shape, B.shape, y_tr.shape, y_te.shape)",
+     "out": "(8, 2) (2, 2) (8,) (2,)"
+    },
+    {
+     "t": "code",
+     "cap": "混淆矩陣：橫列是實際、直行是預測；準確率高不代表抓得到少數類",
+     "x": "from sklearn.metrics import confusion_matrix, accuracy_score, recall_score\ny_true = [0]*98 + [1]*2\ny_pred = [0]*100\nprint(confusion_matrix(y_true, y_pred).tolist())\nprint(accuracy_score(y_true, y_pred), recall_score(y_true, y_pred))",
+     "out": "[[98, 0], [2, 0]]\n0.98 0.0"
+    },
+    {
+     "t": "p",
+     "x": "f1_score 的 average='weighted'：各類別先算自己的 F1，再**按各類筆數加權**。要少漏抓（提高召回率），通常把判定門檻調低。"
+    },
+    {
+     "t": "mem",
+     "x": "先切資料，再 fit。accuracy 0.98 但 recall 0，等於一個壞人都沒抓到。"
     }
    ],
    "short": "鑑別式 AI"
