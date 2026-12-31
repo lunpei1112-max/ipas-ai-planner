@@ -1,6 +1,15 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.fbbtn,.hibtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 a.btn.fbbtn{margin-top:10px;background:#c62828;border:2px solid #c62828;color:#fff;font-weight:700;font-size:17px;min-height:54px;line-height:1.4;padding:13px 12px}
 a.btn.hibtn{margin-top:10px;background:#14603f;border:2px solid #2e8b63;color:#fff;font-weight:700;font-size:16px;min-height:48px;line-height:1.4;padding:11px 12px}
+/* 116 年考試倒數 */
+button.xdl{display:flex;gap:8px;width:100%;margin:0 0 12px;text-align:left;border-left:7px solid var(--accent)}.xdl>span{flex:1;display:block;min-width:0}.xdl>span+span{border-left:2px dashed var(--line);padding-left:12px}.xdl b{font-size:24px;display:block}.xdl .s{display:block}
+#exam-pop{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:14px}
+.xp{background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:16px;padding:14px 16px;width:100%;max-width:420px;max-height:100%;overflow:auto;font-size:15px}
+.xp h2{margin:0 0 10px;font-size:19px}.xp .xc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.xp .dd{font-size:30px;font-weight:700}
+.xp .reg,.xp .exm{border:1px solid var(--line);border-left:7px solid #3b9ede;border-radius:12px;padding:6px 10px;margin:6px 0}.xp .exm{border-left-color:#f0a500}
+.xp select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.xp label.no{display:flex;gap:8px;align-items:center;margin:4px 0 10px;min-height:36px}.xp label.no input{width:20px;height:20px}
+html.big #exam-pop>.xp{zoom:1.2}
 </style><title>iPAS AI應用規劃師的異想世界</title><meta property="og:type" content="website">
 <meta property="og:site_name" content="iPAS AI應用規劃師的異想世界">
 <meta property="og:title" content="iPAS AI應用規劃師的異想世界">
@@ -386,7 +395,7 @@ mark.key{background:color-mix(in srgb,var(--neo3) 28%,transparent);color:#F4FFE0
 html.big main{zoom:1.25}html.big .mask>*{zoom:1.2}html.big .tabs button{font-size:13px}html.big [data-act=calcOpen]{white-space:nowrap}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.18</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.19</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -636,6 +645,60 @@ function vSection(){
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function bump(kind){var k=todayKey();S.day=S.day||{};var o=S.day[k]||(S.day[k]={q:0,c:0,r:0});o[kind]=(o[kind]||0)+1;var ks=Object.keys(S.day);if(ks.length>90){ks.sort();ks.slice(0,ks.length-90).forEach(function(x){delete S.day[x];});}}
 function dayCount(){var o=(S.day||{})[todayKey()];return o?(o.q||0)+(o.c||0)+(o.r||0):0;}
+/* ---------- 116 年考試倒數 ---------- */
+var EXAMS={m:{name:'中級',list:[{n:'第一梯次',open:'2027-01-04',close:'2027-03-03',ex:'2027-04-24'},{n:'第二梯次',open:'2027-07-26',close:'2027-09-22',ex:'2027-11-13'}]},
+ e:{name:'初級',list:[{n:'第一梯次',open:'2027-01-04',close:'2027-02-01',ex:'2027-03-20'},{n:'第二梯次',open:'2027-04-01',close:'2027-04-21',ex:'2027-05-22'},{n:'第三梯次',open:'2027-06-15',close:'2027-07-07',ex:'2027-08-14'},{n:'第四梯次',open:'2027-09-01',close:'2027-09-22',ex:'2027-10-30'}]}};
+var XT='ipas-aiap-exam-target', XH='ipas-aiap-exam-hide', xTarget=null, xShown=false;
+function xGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function xSet(k,v){if(GUEST)return;try{localStorage.setItem(k,v);}catch(e){}}
+function dayNo(s){var a=s.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])/864e5;}
+function today0(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;}
+function md2(s){return s.slice(5).replace('-','/');}
+function targets(){if(!xTarget){try{xTarget=JSON.parse(xGet(XT))||{};}catch(e){xTarget={};}}return xTarget;}
+function examOf(lv){var L=EXAMS[lv].list,t=today0(),k=targets()[lv],i=-1;
+  if(k>0&&L[k-1]&&dayNo(L[k-1].ex)>=t)i=k-1;else for(var j=0;j<L.length;j++)if(dayNo(L[j].ex)>=t){i=j;break;}
+  return i<0?null:{i:i,days:dayNo(L[i].ex)-t};}
+function regState(x){var t=today0(),o=dayNo(x.open)-t,c=dayNo(x.close)-t,am=new Date().getHours()<12;
+  if(o>0)return '再 '+o+' 天開始報名';
+  if(c>0)return '報名中，距截止 '+c+' 天';
+  if(c===0&&am)return '今天中午 12:00 報名截止！';
+  return '報名已截止';}
+function xpCard(){
+  return '<button class="item xdl" data-act="examPop" aria-label="116 年考試倒數">'+['e','m'].map(function(lv){var x=examOf(lv);return '<span><span class="s">'+EXAMS[lv].name+(x?' · '+EXAMS[lv].list[x.i].n:'')+'</span><b>'+(x?(x.days===0?'今天考試':x.days+' 天'):'—')+'</b><span class="s">'+(x?'考試 116/'+md2(EXAMS[lv].list[x.i].ex):'待 117 年簡章')+'</span></span>';}).join('')+'</button>';}
+function xpHtml(){
+  var t=today0(),h='<div class="xp" role="dialog" aria-modal="true" aria-label="116 年考試倒數"><h2>116 年考試倒數</h2>';
+  ['e','m'].forEach(function(lv){var G=EXAMS[lv],x=examOf(lv),k=targets()[lv]||0;h+='<div class="xc">';
+    if(!x){h+='<b>'+G.name+'</b><div>116 年梯次都考完了，待 117 年簡章公告。</div></div>';return;}
+    var s=G.list[x.i],st=regState(s);
+    h+='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>'+G.name+' · '+s.n+'</b><span>'+(x.days===0?'<span class="dd">今天考試</span>':'<span class="dd">'+x.days+'</span> 天')+'</span></div>';
+    h+='<div class="reg">報名 <b>'+md2(s.open)+' ～ '+md2(s.close)+'</b><div class="sm">'+st+'</div></div><div class="exm">考試 <b>116/'+md2(s.ex)+'（六）</b></div>';
+    if(st==='報名已截止'){var nx=G.list.filter(function(y){return dayNo(y.close)>t;})[0];if(nx)h+='<div class="sm muted">下一場可報名：'+nx.n+'（'+md2(nx.open)+' 起）</div>';}
+    h+='<div class="sm" style="margin-top:6px">我的目標：<select data-lv="'+lv+'" aria-label="'+G.name+'目標梯次"><option value="0">自動（最近一場）</option>'+G.list.map(function(y,i){return dayNo(y.ex)<t?'':'<option value="'+(i+1)+'"'+(k===i+1?' selected':'')+'>'+y.n+'（'+md2(y.ex)+'）</option>';}).join('')+'</select></div></div>';});
+  h+='<p class="sm muted" style="margin:0 0 6px">日期依 116 年度簡章，報名截止為當日中午 12:00；異動以官網公告為準。</p>';
+  h+='<label class="no"><input type="checkbox" id="xp-no"'+(xGet(XH)===String(t)?' checked':'')+'> 今天不再顯示</label>';
+  return h+'<div class="row"><button class="btn grow" data-x="full">看考試資訊</button><button class="btn pri grow" data-x="ok">開始練習</button></div></div>';
+}
+function examPop(){
+  var p=document.getElementById('exam-pop');if(p)p.remove();
+  p=document.createElement('div');p.id='exam-pop';p.innerHTML=xpHtml();document.body.appendChild(p);
+  var close=function(){p.remove();document.removeEventListener('keydown',onEsc);if(ui.tab==='today')render();};
+  var onEsc=function(e){if(e.key==='Escape')close();};document.addEventListener('keydown',onEsc);
+  p.addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(!b)return;var v=b.getAttribute('data-x');close();if(v==='full')A.openSec('INFO');});
+  p.addEventListener('change',function(e){var el=e.target;
+    if(el.id==='xp-no'){xSet(XH,el.checked?String(today0()):'');return;}
+    var lv=el.getAttribute('data-lv');if(lv){targets()[lv]=+el.value;xSet(XT,JSON.stringify(xTarget));var y=p.firstChild.scrollTop;p.innerHTML=xpHtml();p.firstChild.scrollTop=y;}});
+}
+/* 開啟 App 時顯示一次；若更新提示還開著，等它關掉再出現 */
+function examAuto(){
+  if(xShown)return;xShown=true;
+  if(xGet(XH)===String(today0())||(ui.tab==='exam'&&ui.exView==='run'))return;
+  setTimeout(function(){
+    var show=function(){if(!document.getElementById('exam-pop')&&!(ui.tab==='exam'&&ui.exView==='run'))examPop();};
+    if(!document.getElementById('upd-box'))return show();
+    var mo=new MutationObserver(function(){if(!document.getElementById('upd-box')){mo.disconnect();show();}});mo.observe(document.body,{childList:true});
+  },300);
+}
+
 function vToday(){
   var hr=new Date().getHours(),g,sub;
   if(hr<5){g='夜深了，早點休息';sub='看一張卡就好，明天再繼續。';}
@@ -644,7 +707,7 @@ function vToday(){
   else if(hr<18){g='午後好，喝口水來一小口';sub='今天挑一小口就好，不用一次讀完。';}
   else{g='晚上好，今天辛苦了';sub='睡前一張卡，輕輕鬆鬆溫習。';}
   var n=dayCount(),goal=5,off=(138.2*(1-Math.min(n,goal)/goal)).toFixed(1);
-  var h='<div class="hello"><div class="sm muted">'+esc(SUB.level+' · '+SUB.name)+'</div><h2>'+g+'</h2><p class="muted">'+sub+'</p></div>';
+  var h='<div class="hello"><div class="sm muted">'+esc(SUB.level+' · '+SUB.name)+'</div><h2>'+g+'</h2><p class="muted">'+sub+'</p></div>'+xpCard();
   var hasCalc=D.qs.some(function(q){return q.k==='N';});
   h+='<div class="bites"><button class="bite b1" data-act="tdCard"><span class="bi">🃏</span><b>1 分鐘</b><span class="sm">翻一張速記卡</span></button><button class="bite b2" data-act="tdQuiz"><span class="bi">✅</span><b>5 題</b><span class="sm">搭車、等人時刷幾題</span></button>'+(hasCalc?'<button class="bite b3 wide" data-act="tdCalc"><span class="bi">🧮</span><span class="grow"><b>算一題指標</b><br><span class="sm">隨機一題計算題，維持手感</span></span></button>':'')+'</div>';
   h+='<div class="card row ring"><svg width="56" height="56" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--soft)" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="'+off+'" transform="rotate(-90 27 27)"/></svg><div class="grow"><b>'+(n>=goal?'今天的 '+goal+' 小口完成了，謝謝你':'今天累積 '+n+' 小口')+'</b><div class="sm muted">'+(n>=goal?'想繼續也可以，不想也沒關係。':'一題、一張卡、一段講義都算一小口。目標 '+goal+'，沒達到也沒關係。')+'</div></div></div>';
@@ -960,6 +1023,7 @@ function vUpdates(){
   return h;
 }
 var CHANGELOG=[
+  ['v1.19','2026-12-31',['首頁和開啟時加上 116 年考試倒數（初級、中級），可選自己的目標梯次，也可勾「今天不再顯示」', '您的練習紀錄不受影響']],
  ['v1.18','2026-12-31',["標題右側新增「大字」按鈕：內容放大，再按一次還原，下次開啟會記住"]],
  ['v1.17','2026-12-31',["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "您的練習紀錄不受影響"]],
  ['v1.16','2026-12-31',["標題旁新增「ⓘ 關於」，一點就能看設計初衷與使用方法", "您的練習紀錄不受影響"]],
@@ -1122,6 +1186,7 @@ function shareApp(){
   if(navigator.share)navigator.share(d).catch(function(e){if(!e||e.name!=='AbortError')copy();});else copy();
 }
 var A={
+  examPop:function(){examPop();},
   share:shareApp,
   bigFont:function(){BIG=!BIG;if(!GUEST)try{localStorage.setItem(BIGKEY,BIG?'1':'0');}catch(e){}applyBig();},
   tab:function(v){if(v!=='me'){ui.upd=false;ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
@@ -1255,6 +1320,7 @@ function bootSubject(id){
     validate();
     if(S.exam&&S.exam.limit&&(Date.now()-S.exam.start)/1000>=S.exam.limit){ui.tab='exam';}
     render();
+    examAuto();
     if(S.exam&&S.exam.limit&&(Date.now()-S.exam.start)/1000>=S.exam.limit){ui.exView='run';finishExam(true);}
   }).catch(function(err){
     $('#main').innerHTML='<div class="card"><b>資料載入失敗</b><p class="muted sm">'+esc(err.message)+'。請重新整理頁面。</p></div>';
@@ -1270,7 +1336,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v1.18",CHECKED="2026-12-31",NOTES=["標題右側新增「大字」按鈕：內容放大，再按一次還原，下次開啟會記住", "更新不會清掉你的學習紀錄"],KEY="ipas-aiap-seen";
+var CUR="v1.19",CHECKED="2026-12-31",NOTES=["首頁和開啟時加上 116 年考試倒數（初級、中級），可選自己的目標梯次，也可勾「今天不再顯示」", "更新不會清掉你的學習紀錄"],KEY="ipas-aiap-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
