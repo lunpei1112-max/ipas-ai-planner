@@ -395,7 +395,7 @@ mark.key{background:color-mix(in srgb,var(--neo3) 28%,transparent);color:#F4FFE0
 html.big main{zoom:1.25}html.big .mask>*{zoom:1.2}html.big .tabs button{font-size:13px}html.big [data-act=calcOpen]{white-space:nowrap}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.19</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS AI應用規劃師的異想世界 <br><small id="appver" style="opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v1.20</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -980,7 +980,7 @@ function vAbout(){
   h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS AI 應用規劃師 初、中級 備考練習工具<br>個人製作，非官方</p></div>';
   h+=fbAllBtn()+hiBtn();
   h+='<div class="free"><b>📘 免費分享</b><br>這個 App 完全免費，是為了幫助同樣準備考試的朋友而做，沒有任何商業用途。歡迎個人學習使用與轉傳連結；轉載內容請註明出處。</div>';
-  h+='<div class="callout tip"><b>持續查核</b><p>法規與標準內容查核至 '+UPD.checked+'（'+UPD.ver+'）。做法與改動列在「我的 → 更新對照」。</p></div>';
+  h+='<div class="callout tip"><b>持續查核</b><p>法規與標準內容查核至 '+UPD.checked+'。做法與改動列在「我的 → 更新對照」。</p></div>';
   h+='<details open><summary>設計初衷</summary><div><p>準備考試最難的往往不是不夠努力，而是整塊的時間不好找。這個 App 想讓你利用<b>零碎的時間</b>，搭車、休息、吃飯時點開它，看一段講義、刷 5 題、翻一張卡都好，重點是維持手感。</p><p>也歡迎已經考取證照的朋友常來溫故知新。</p></div></details>';
   h+='<details><summary>功能一覽</summary><div><ul>'+
     '<li>📖 <b>講義</b>：依官方評鑑範圍、學習指引（已套用勘誤表）與最新官方公告整理；學習指引沒寫但考題常出現的主題另外補充。</li>'+
@@ -1009,8 +1009,9 @@ function vfBox(q){if(!q.vd)return '';var ks=(q.vk||[]).map(function(k){return UP
 function updOne(id){var u=UPDBY[id];if(!u)return '';var s=u.src.length?u.src.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>';}).join('、'):'本 App 自行檢查';return '<div class="updi"><p><span class="pill">'+esc(u.type)+'</span> <b>'+esc(u.t)+'</b></p><p><b>原本：</b>'+esc(u.before)+'</p><p><b>現在：</b>'+esc(u.after)+'</p><p><b>依據：</b>'+s+'</p><p class="muted">'+(u.src.length?'公告／版本日期：'+esc(u.date)+'　':'')+'查核日期：'+UPD.checked+'（'+u.ver+'）</p></div>';}
 function updBox(ids,was,wasok){return '<details class="upd"><summary>'+updTag(ids)+'看更新對照</summary><div>'+(was?'<p class="updi"><b>原本題幹：</b>'+esc(was)+'</p>':'')+(wasok?'<p class="updi"><b>原本正解：</b>'+esc(wasok)+'</p>':'')+ids.map(updOne).join('')+'</div></details>';}
 function vUpdates(){
-  var h='<button class="btn ghost" data-act="updOff" style="margin:0 0 8px -8px">← 返回我的</button><h2>更新對照（'+UPD.ver+'）</h2>';
-  h+='<div class="callout tip"><b>查核至 '+esc(UPD.checked)+'</b><p>做法：先前的 5,041 題（含選項、解析）逐題讀過，講義與速記卡讀過法規、標準與時效性內容，再回查主管機關或標準組織公告（依媒體或律所整理者有註明）。一般觀念題沒有逐題找官方來源。之後若有新公告，仍以官方為準。<br><b>v1.8 新增的 201 題和 v1.10 新增的初級 46 題，已於 2026-12-30 逐題查核，每題解析下方附查核紀錄。v1.12 再新增的 50 題也附查核紀錄。v1.13 新增的 595 題程式與題組題附程式執行紀錄。</b>有官方法條、標準或技術文件可比對的附出處；計算題重算；其餘觀念／情境題照實標示沒有官方原文可比對。</p></div>';
+  var h='<button class="btn ghost" data-act="updOff" style="margin:0 0 8px -8px">← 返回我的</button><h2>更新對照（'+CHANGELOG[0][0]+'）</h2>';
+  h+='<div class="glabel">各版改了什麼</div><div class="card"><ul class="sm"><li><b>v1.4～v1.12</b>：法規與標準查核、勘誤、逐題原文出處（見下方清單）</li><li><b>v1.13</b>：中級科目二、三新增程式題與題組題</li><li><b>v1.14</b>：中級科目二、三新增程式判讀講義（依據在本頁下方）</li><li><b>v1.15</b>：語法寫法修正（原寫法／現在寫法在本頁下方）</li><li><b>v1.16～v1.20</b>：只改功能與畫面，講義與題目沒有改動</li></ul></div>';
+  h+='<div class="callout tip"><b>法規與標準查核至 '+esc(UPD.checked)+'</b><p>做法：先前的 5,041 題（含選項、解析）逐題讀過，講義與速記卡讀過法規、標準與時效性內容，再回查主管機關或標準組織公告（依媒體或律所整理者有註明）。一般觀念題沒有逐題找官方來源。之後若有新公告，仍以官方為準。<br><b>v1.8 新增的 201 題和 v1.10 新增的初級 46 題，已於 2026-12-30 逐題查核，每題解析下方附查核紀錄。v1.12 再新增的 50 題也附查核紀錄。v1.13 新增的 595 題程式與題組題附程式執行紀錄。</b>有官方法條、標準或技術文件可比對的附出處；計算題重算；其餘觀念／情境題照實標示沒有官方原文可比對。</p></div>';
   ['勘誤','法規／標準更新','補充說明','草案（尚未定案）'].forEach(function(t){var l=UPD.items.filter(function(u){return u.type===t;});if(!l.length)return;h+='<div class="glabel">'+t+'（'+l.length+'）</div>';
     l.forEach(function(u){h+='<details class="upd"><summary>'+esc(u.t)+'</summary><div>'+updOne(u.id)+(u.q.length?'<p class="sm muted">相關題號：'+esc(u.q.join('、'))+'</p>':'')+'</div></details>';});});
   var rk=Object.keys(UPD.refs).filter(function(k){return UPD.refq[k]&&UPD.refq[k].length;}),bl={};rk.forEach(function(k){var n=UPD.refs[k][0];(bl[n]=bl[n]||[]).push(k);});
@@ -1023,6 +1024,7 @@ function vUpdates(){
   return h;
 }
 var CHANGELOG=[
+  ['v1.20','2027-01-01',['「更新對照」標題改為目前版號，並在最上方列出各版改了什麼','講義與題目沒有改動，您的練習紀錄不受影響']],
   ['v1.19','2026-12-31',['首頁和開啟時加上 116 年考試倒數（初級、中級），可選自己的目標梯次，也可勾「今天不再顯示」', '您的練習紀錄不受影響']],
  ['v1.18','2026-12-31',["標題右側新增「大字」按鈕：內容放大，再按一次還原，下次開啟會記住"]],
  ['v1.17','2026-12-31',["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "您的練習紀錄不受影響"]],
@@ -1059,7 +1061,7 @@ function vMe(){
   if(ui.log)return vLog();
   var st=stat(),wrongIds=Object.keys(S.wrong).filter(function(id){return qMap[id];}),h='<h2>我的</h2>';
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
-  h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（'+UPD.ver+'）</span><br><span class="s">法規與標準改了什麼、依據為何</span></span><span class="r">›</span></button>';
+  h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（'+CHANGELOG[0][0]+'）</span><br><span class="s">法規與標準改了什麼、依據為何</span></span><span class="r">›</span></button>';
   h+='<button class="item" data-act="logOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📝</span><span class="grow"><span class="t">版本紀錄</span><br><span class="s">目前 '+CHANGELOG[0][0]+'・'+CHANGELOG[0][1]+'，看看每次改了什麼</span></span><span class="r">›</span></button>';
   h+='<div class="glabel">意見回饋</div><div style="margin:0 0 16px">'+fbAllBtn()+hiBtn()+'</div>';
   h+='<div class="card"><div class="row between"><div class="grow"><b>訪客模式</b><div class="sm muted">'+(GUEST?'目前開啟中：不儲存任何紀錄，關閉頁面即清空。':'開啟後不儲存任何資料，關閉頁面就全部清空。')+'</div></div><button class="btn '+(GUEST?'pri':'')+'" data-act="'+(GUEST?'guestOff':'guestOn')+'">'+(GUEST?'關閉':'開啟')+'</button></div><details style="margin-top:8px"><summary>隱私與資料說明</summary><div class="sm"><p>沒有登入、帳號或密碼，也不蒐集個人資料、不使用 Cookie 或追蹤工具。</p><p>答題紀錄、錯題與進度只存在你自己這支裝置的瀏覽器裡，不會傳到任何地方；換裝置需自行匯出備份碼。要清除，到本頁最下方「清除所有學習紀錄」。</p><p>想一開始就進入訪客模式，可在網址最後加上 #guest。</p></div></details></div>';
@@ -1336,7 +1338,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v1.19",CHECKED="2026-12-31",NOTES=["首頁和開啟時加上 116 年考試倒數（初級、中級），可選自己的目標梯次，也可勾「今天不再顯示」", "更新不會清掉你的學習紀錄"],KEY="ipas-aiap-seen";
+var CUR="v1.20",CHECKED="2027-01-01",NOTES=["「更新對照」標題改為目前版號，並在最上方列出各版改了什麼", "更新不會清掉你的學習紀錄"],KEY="ipas-aiap-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
